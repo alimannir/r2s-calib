@@ -1,0 +1,63 @@
+{
+  "backend": "mujoco",
+  "data_source": "real_arq_crisp_zenodo_17336133",
+  "num_train_episodes": 8,
+  "num_test_episodes": 4,
+  "train_files": [
+    "brush_withOriginalFeat_relative_readings_and_rollingWindow_window_3_sensor_1_train_val.csv"
+  ],
+  "test_files": [
+    "brush_withOriginalFeat_relative_readings_and_rollingWindow_window_3_sensor_1_test_parallel_grasps.csv"
+  ],
+  "train_episode_ids": [
+    "train_brush_Pose_45_15_90_exp0_Slip_clock",
+    "train_brush_Pose_45_15_90_exp7_Slip_clock",
+    "train_brush_Pose_45_15_90_exp4_Slip_clock",
+    "train_brush_Pose_45_15_90_exp5_Slip_clock",
+    "train_brush_Pose_45_15_90_exp2_Slip_clock",
+    "train_brush_Pose_60_15_90_exp2_NoSlip",
+    "train_brush_Pose_60_15_90_exp8_NoSlip",
+    "train_brush_Pose_60_15_90_exp3_NoSlip"
+  ],
+  "test_episode_ids": [
+    "test_brush_Pose_100_50_90_exp0_Slip_counterclock",
+    "test_brush_Pose_100_50_90_exp1_Slip_counterclock",
+    "test_brush_Pose_70_50_90_exp0_NoSlip",
+    "test_brush_Pose_70_50_90_exp1_NoSlip"
+  ],
+  "stage1_params": {
+    "friction_slide": 0.675200295717314,
+    "friction_torsion": 0.005,
+    "friction_roll": 0.0001,
+    "solref_timeconst": 0.01911769625610032,
+    "solref_dampratio": 1.0143271230601376,
+    "solimp_d0": 0.9234082033095549,
+    "solimp_dwidth": 0.95
+  },
+  "metrics": {
+    "baseline": {
+      "name": "Baseline MuJoCo",
+      "ft_mae_n": 0.8513422579317615,
+      "ft_rmse_n": 1.0769616300688107,
+      "object_z_rmse_mm": 69.86786965083081,
+      "slip_onset_error_ms": 10.000000000000009,
+      "free_space_max_residual_n": 0.0
+    },
+    "stage1": {
+      "name": "Stage 1 (Friction SysID)",
+      "ft_mae_n": 0.801469037349167,
+      "ft_rmse_n": 1.0627938005207591,
+      "object_z_rmse_mm": 23.35530393600004,
+      "slip_onset_error_ms": 10.000000000000009,
+      "free_space_max_residual_n": 0.0
+    },
+    "stage1_stage2": {
+      "name": "Stage 1 + Stage 2 (Contact-Gated Residual)",
+      "ft_mae_n": 0.5120437291257514,
+      "ft_rmse_n": 0.605419469927296,
+      "object_z_rmse_mm": 24.409317429328635,
+      "slip_onset_error_ms": 10.000000000000009,
+      "free_space_max_residual_n": 0.0
+    }
+  }
+}
