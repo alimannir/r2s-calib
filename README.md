@@ -50,7 +50,7 @@ Full JSON manifest (including exact train/test CSV filenames and episode IDs): [
 ## Quickstart
 
 ```bash
-git clone https://github.com/<your-username>/r2s-calib.git
+git clone https://github.com/alimannir/r2s-calib.git
 cd r2s-calib
 uv sync
 
@@ -75,5 +75,5 @@ uv run ruff check src scripts tests
 - **Bare-Finger Forearm FMG Band:** **4–6x FSR402** via **ADS1115** (16-bit external I²C ADC)
 - **High-Rate Micro-Slip Sensing:** **Piezo contact mic + op-amp** via **MCP3008** (SPI kHz slip vibration)
 - **Wrist Kinematics & Impact:** **BNO085 / ICM-42688-P IMU**
-- **30-Second Newton Calibration Anchor:** **\$5 desk load cell**
+- **30-Second Newton Calibration Anchor:** **Compact desk load cell**
 - **Stereo Vision:** **Luxonis OAK-D Lite** RGB-D camera
